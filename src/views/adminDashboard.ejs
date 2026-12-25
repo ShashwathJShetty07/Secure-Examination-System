@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/public/css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h2>Admin Panel</h2>
+        <p>Manage exams and monitor activity</p>
+        <div class="nav-links">
+          <a class="active" href="/admin">Dashboard</a>
+          <a href="/admin/results">Results</a>
+        </div>
+        <div class="logout-wrap">
+          <form method="post" action="/logout"><button class="secondary" type="submit">Logout</button></form>
+        </div>
+      </aside>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Admin Dashboard</h1>
+            <p class="muted">Create exams, update question banks, and track student actions.</p>
+          </div>
+        </div>
+
+        <% if (success) { %><p class="success"><%= success %></p><% } %>
+        <% if (error) { %><p class="error"><%= error %></p><% } %>
+
+        <div class="card">
+          <h3>Create Student</h3>
+          <form method="post" action="/admin/students" class="grid">
+            <input type="text" name="username" placeholder="Student username" required />
+            <input type="password" name="password" minlength="6" placeholder="Temporary password" required />
+            <button type="submit">Create Student</button>
+          </form>
+          <p class="muted">Tip: share credentials securely and ask student to change password later.</p>
+        </div>
+
+        <div class="card">
+          <h3>Recent Students</h3>
+          <% if (!students || students.length === 0) { %>
+            <p class="muted">No students found.</p>
+          <% } %>
+          <% (students || []).forEach(student => { %>
+            <div class="list-row">
+              <div>
+                <strong><%= student.username %></strong>
+                <p class="muted">Created: <%= student.created_at %></p>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+
+        <div class="card">
+          <h3>Create Exam</h3>
+          <form method="post" action="/admin/exams" class="grid">
+            <input type="text" name="title" placeholder="Exam title" required />
+            <input type="number" name="durationMinutes" min="1" placeholder="Duration (minutes)" required />
+            <input type="number" name="maxTabSwitches" min="1" placeholder="Max tab switches" required />
+            <button type="submit">Create Exam</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Exams</h3>
+          <% exams.forEach(exam => { %>
+            <div class="list-row">
+              <div>
+                <strong><%= exam.title %></strong>
+                <p class="muted"><%= exam.duration_minutes %> minutes</p>
+              </div>
+              <a href="/admin/questions/<%= exam.id %>">Manage Questions</a>
+            </div>
+          <% }) %>
+          <p><a href="/admin/results">View all student results</a></p>
+        </div>
+
+        <div class="card">
+          <h3>Recent Activity Logs</h3>
+          <table>
+            <tr><th>Type</th><th>Details</th><th>IP</th><th>Time</th></tr>
+            <% logs.forEach(log => { %>
+              <tr>
+                <td><%= log.activity_type %></td>
+                <td><%= log.details %></td>
+                <td><%= log.ip_address %></td>
+                <td><%= log.created_at %></td>
+              </tr>
+            <% }) %>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

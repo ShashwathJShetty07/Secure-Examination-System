@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Question Bank</title>
+  <link rel="stylesheet" href="/public/css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h2>Admin Panel</h2>
+        <p>Question setup and edits</p>
+        <div class="nav-links">
+          <a href="/admin">Dashboard</a>
+          <a href="/admin/results">Results</a>
+          <a class="active" href="/admin/questions/<%= exam.id %>">Question Bank</a>
+        </div>
+        <div class="logout-wrap">
+          <form method="post" action="/logout" class="inline"><button class="secondary" type="submit">Logout</button></form>
+        </div>
+      </aside>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Question Bank</h1>
+            <p class="muted"><%= exam.title %></p>
+          </div>
+          <a href="/admin">Back to Dashboard</a>
+        </div>
+
+        <div class="card">
+          <h3>Add Question</h3>
+          <form method="post" action="/admin/questions/<%= exam.id %>/add">
+            <textarea name="questionText" placeholder="Question" required></textarea>
+            <div class="grid">
+              <input name="optionA" placeholder="Option A" required />
+              <input name="optionB" placeholder="Option B" required />
+              <input name="optionC" placeholder="Option C" required />
+              <input name="optionD" placeholder="Option D" required />
+            </div>
+            <select name="correctOption" required>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+            <button type="submit">Add Question</button>
+          </form>
+        </div>
+
+        <% questions.forEach(q => { %>
+          <div class="card">
+            <form method="post" action="/admin/questions/<%= exam.id %>/<%= q.id %>/edit">
+              <textarea name="questionText" required><%= q.question_text %></textarea>
+              <div class="grid">
+                <input name="optionA" value="<%= q.option_a %>" required />
+                <input name="optionB" value="<%= q.option_b %>" required />
+                <input name="optionC" value="<%= q.option_c %>" required />
+                <input name="optionD" value="<%= q.option_d %>" required />
+              </div>
+              <select name="correctOption" required>
+                <option value="A" <%= q.correct_option === 'A' ? 'selected' : '' %>>A</option>
+                <option value="B" <%= q.correct_option === 'B' ? 'selected' : '' %>>B</option>
+                <option value="C" <%= q.correct_option === 'C' ? 'selected' : '' %>>C</option>
+                <option value="D" <%= q.correct_option === 'D' ? 'selected' : '' %>>D</option>
+              </select>
+              <button class="secondary" type="submit">Update Question</button>
+            </form>
+            <form method="post" action="/admin/questions/<%= exam.id %>/<%= q.id %>/delete">
+              <button class="danger" type="submit">Delete Question</button>
+            </form>
+          </div>
+        <% }) %>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

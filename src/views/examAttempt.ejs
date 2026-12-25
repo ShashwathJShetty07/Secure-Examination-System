@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Exam Attempt</title>
+  <link rel="stylesheet" href="/public/css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h1><%= exam.title %></h1>
+        <p class="muted">Answer all questions before the timer ends.</p>
+      </div>
+      <a href="/student">Back to Dashboard</a>
+    </div>
+
+    <p class="timer">Time left: <span id="timer">--:--</span></p>
+
+    <form id="examForm" method="post" action="/student/exam/<%= exam.id %>/submit">
+      <input type="hidden" id="endAt" value="<%= endAt %>" />
+      <input type="hidden" id="examId" value="<%= exam.id %>" />
+      <input type="hidden" id="maxSwitches" value="<%= maxTabSwitches %>" />
+      <% questions.forEach((q, idx) => { %>
+        <div class="card">
+          <h4>Q<%= idx + 1 %>. <%= q.questionText %></h4>
+          <% q.options.forEach(opt => { %>
+            <label class="question-option">
+              <input type="radio" name="answers[<%= q.questionId %>]" value="<%= opt.key %>" required />
+              <%= opt.key %>. <%= opt.text %>
+            </label>
+          <% }) %>
+        </div>
+      <% }) %>
+      <button type="submit">Submit Exam</button>
+    </form>
+  </div>
+
+  <script src="/public/js/exam.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Login - Secure Exam</title>
+  <link rel="stylesheet" href="/public/css/styles.css" />
+</head>
+<body>
+  <div class="container container--narrow">
+    <div class="page-header">
+      <div>
+        <h1>Secure Online Examination System</h1>
+        <p class="muted">Sign in to continue</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <% if (error) { %><p class="error"><%= error %></p><% } %>
+      <form method="post" action="/login">
+        <label>Username</label>
+        <input type="text" name="username" required />
+        <label>Password</label>
+        <input type="password" name="password" required />
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

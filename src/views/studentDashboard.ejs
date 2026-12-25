@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="/public/css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h2>Student Area</h2>
+        <p>Take exams and view your scores</p>
+        <div class="nav-links">
+          <a class="active" href="/student">Dashboard</a>
+          <a href="/student/results">Results</a>
+        </div>
+        <div class="logout-wrap">
+          <form method="post" action="/logout"><button class="secondary" type="submit">Logout</button></form>
+        </div>
+      </aside>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Student Dashboard</h1>
+            <p class="muted">Start available exams and track performance.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Available Exams</h3>
+          <% exams.forEach(exam => { %>
+            <div class="list-row">
+              <div>
+                <strong><%= exam.title %></strong>
+                <p class="muted"><%= exam.duration_minutes %> minutes</p>
+              </div>
+              <form method="post" action="/student/exam/<%= exam.id %>/start" class="inline">
+                <button type="submit">Start Exam</button>
+              </form>
+            </div>
+          <% }) %>
+        </div>
+
+        <div class="card">
+          <h3>Your Results</h3>
+          <% if (results.length === 0) { %><p>No results yet.</p><% } %>
+          <% results.forEach(r => { %>
+            <p>Exam ID <%= r.examId %>: <strong><%= r.score %>/<%= r.total %></strong> at <%= r.submittedAt %></p>
+          <% }) %>
+          <a href="/student/results">View detailed results</a>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

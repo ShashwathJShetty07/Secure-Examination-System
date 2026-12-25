@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>All Results</title>
+  <link rel="stylesheet" href="/public/css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h2>Admin Panel</h2>
+        <p>Review exam integrity and scores</p>
+        <div class="nav-links">
+          <a href="/admin">Dashboard</a>
+          <a class="active" href="/admin/results">Results</a>
+        </div>
+      </aside>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>All Student Results</h1>
+            <p class="muted">Track scores, submission time, and tamper status.</p>
+          </div>
+          <a href="/admin">Back to Dashboard</a>
+        </div>
+
+        <div class="card">
+          <table>
+            <tr><th>Student</th><th>Exam</th><th>Score</th><th>Submitted</th><th>Status</th></tr>
+            <% results.forEach(r => { %>
+              <tr>
+                <td><%= r.username %></td>
+                <td><%= r.examTitle %></td>
+                <td><%= r.score %> / <%= r.total %></td>
+                <td><%= r.submittedAt %></td>
+                <td><%= r.tampered ? 'Tampered' : 'Valid' %></td>
+              </tr>
+            <% }) %>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

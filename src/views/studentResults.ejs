@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Results</title>
+  <link rel="stylesheet" href="/public/css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h2>Student Area</h2>
+        <p>Detailed score history</p>
+        <div class="nav-links">
+          <a href="/student">Dashboard</a>
+          <a class="active" href="/student/results">Results</a>
+        </div>
+      </aside>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Your Results</h1>
+            <p class="muted">Each submission with validity checks.</p>
+          </div>
+          <a href="/student">Back to Dashboard</a>
+        </div>
+
+        <div class="card">
+          <table>
+            <tr><th>Exam</th><th>Score</th><th>Submitted</th><th>Status</th></tr>
+            <% results.forEach(r => { %>
+              <tr>
+                <td><%= r.examTitle %></td>
+                <td><%= r.score %> / <%= r.total %></td>
+                <td><%= r.submittedAt %></td>
+                <td><%= r.tampered ? 'Tampered' : 'Valid' %></td>
+              </tr>
+            <% }) %>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
